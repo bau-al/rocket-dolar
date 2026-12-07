@@ -1,8 +1,9 @@
 # rocket-dolar
-Pagina que muestra el valor del Dolar Blue en tiempo real.
+Pagina que muestra el valor del dolar en tiempo real.
 
 # Instalación
-Usando `cargo run` se instalan automaticamente las dependencias y se inicia el servidor
+Compilar: `cargo build --release`
+Correr: `cargo run --release`
 
 ## info
 Los datos que la pagina usa son sacados de [DolarApi](https://dolarapi.com).
