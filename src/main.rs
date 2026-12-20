@@ -1,11 +1,7 @@
 #[macro_use] extern crate rocket;
-use rocket::Config;
 use rocket::fs::FileServer;
 use rocket_dyn_templates::{Template, context};
 mod req;
-
-// Fix for protocol
-const PROTOCOL: &str = "http";
 
 #[get("/")]
 async fn index(config: &Config) -> Template {
@@ -15,9 +11,6 @@ async fn index(config: &Config) -> Template {
     Template::render("index", context!{
         dlc: dolar_c,
         dlv: dolar_v,
-        address: config.address.to_string(),
-        port: config.port,
-        protocol: PROTOCOL.to_string(),
     })
 }
 
@@ -29,9 +22,6 @@ async fn tarjeta(config: &Config) -> Template {
     Template::render("tarjeta", context!{
         dlc: dolar_c,
         dlv: dolar_v,
-        address: config.address.to_string(),
-        port: config.port,
-        protocol: PROTOCOL.to_string(),
     })
 }
 
@@ -43,9 +33,6 @@ async fn oficial(config: &Config) -> Template {
     Template::render("oficial", context!{
         dlc: dolar_c,
         dlv: dolar_v,
-        address: config.address.to_string(),
-        port: config.port,
-        protocol: PROTOCOL.to_string(),
     })
 }
 
